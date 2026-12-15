@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050817">
+<title>EON Guild — শুরু করার আগে</title><link rel="icon" href="/assets/eon-logo.png">
+<style>
+:root{color-scheme:dark;--gold:#ffd447;--blue:#00aaff;--red:#ff3045;--bg:#050817;--card:#0b1430;--muted:#a9b7d7}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#092b69 0,transparent 45%),linear-gradient(145deg,#030611,#07132e 55%,#080817);color:#fff;font-family:system-ui,'Noto Sans Bengali',sans-serif}.wrap{width:min(100%,520px);background:#08122bea;border:1px solid #174b91;border-radius:24px;padding:24px;box-shadow:0 20px 70px #000b}.brand{text-align:center}.brand img{width:112px;height:112px;object-fit:cover;border-radius:22px;border:2px solid var(--gold);box-shadow:0 0 25px #00aaff88,0 0 34px #ffd44755;animation:glow 2.2s infinite alternate}@keyframes glow{to{filter:brightness(1.25) saturate(1.4);box-shadow:0 0 35px #00aaff,0 0 50px #ffd44799}}h1{margin:12px 0 4px;color:var(--gold);font-size:25px}.sub{color:var(--muted);font-size:14px;margin-bottom:22px}.step{padding:15px;border:1px solid #244577;border-radius:16px;margin:12px 0;background:#0b1a39}.step h2{font-size:17px;margin:0 0 10px}.link{display:block;text-decoration:none;text-align:center;padding:12px;border-radius:11px;font-weight:800;background:linear-gradient(90deg,#087bd2,#12b7e9);color:white}.upload{display:block;width:100%;margin-top:10px;padding:10px;border:1px dashed #5775a8;border-radius:10px;color:#dbe8ff}.hint{font-size:12px;color:var(--muted);margin-top:7px}.submit{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(90deg,#ffbd22,#ffe56a);color:#111;font-size:16px;font-weight:900;margin-top:16px}.submit:disabled{opacity:.45}.status{text-align:center;min-height:25px;color:#ffe27a;margin-top:12px}.timer{font-size:34px;font-weight:900;color:var(--gold);text-align:center;margin:12px}.continue{display:block;text-align:center;padding:14px;border-radius:12px;background:#16a56a;color:white;font-weight:900;text-decoration:none;margin-top:12px}.note{font-size:12px;color:#9fb1d4;line-height:1.6;margin-top:16px}
+</style></head><body><main class="wrap"><header class="brand"><img src="/assets/eon-logo.png" alt="EON Guild logo"><h1>EON PIRIPIYAR GUILD</h1><div class="sub">অ্যাকাউন্ট খোলার আগে নিচের ধাপগুলো সম্পন্ন করুন</div></header>
+<section class="step"><h2>১. YouTube চ্যানেল সাবস্ক্রাইব করুন</h2><a class="link" id="ytLink" href="#" target="_blank" rel="noopener">YouTube চ্যানেল খুলুন</a><label class="upload">YouTube সাবস্ক্রিপশনের স্ক্রিনশট<input id="ytProof" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><div class="hint" id="ytName">কোনো ছবি নির্বাচন করা হয়নি</div></section>
+<section class="step"><h2>২. Telegram চ্যানেল সাবস্ক্রাইব করুন</h2><a class="link" id="tgLink" href="#" target="_blank" rel="noopener">Telegram চ্যানেল খুলুন</a><label class="upload">Telegram সাবস্ক্রিপশনের স্ক্রিনশট<input id="tgProof" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><div class="hint" id="tgName">কোনো ছবি নির্বাচন করা হয়নি</div></section>
+<button class="submit" id="submitBtn" disabled>দুইটি ছবি জমা দিন</button><div class="status" id="status"></div><div id="timerArea" hidden><div class="timer" id="timer">২০</div><div class="hint" style="text-align:center">লগইন চালু হওয়ার জন্য অপেক্ষা করুন…</div></div><a class="continue" id="continueBtn" href="/login" hidden>লগইন পেজে যান</a>
+<p class="note">দুইটি স্ক্রিনশট জমা দেওয়ার পর ২০ সেকেন্ডের কাউন্টডাউন শুরু হবে। সময় শেষ হলে লগইন ও রেজিস্ট্রেশন চালু হবে। স্ক্রিনশট জমা দেওয়া মানেই চ্যানেল সাবস্ক্রিপশন স্বয়ংক্রিয়ভাবে যাচাই হয়েছে—এমন নয়; প্রয়োজনে অ্যাডমিনকে ছবি পরীক্ষা করতে হবে।</p></main>
+<script>
+// The channel links are loaded from admin-managed site settings.
+(async function loadChannelLinks(){
+  try {
+    const response = await fetch('/api/site/public-settings', {credentials:'same-origin'});
+    const settings = await response.json();
+    if (settings.ok) {
+      document.getElementById('ytLink').href = settings.youtube_channel_url || 'https://www.youtube.com/@EMONPIRIPIYARGUILD';
+      document.getElementById('tgLink').href = settings.telegram_channel_url || 'https://t.me/+HdSN4_yYC2kxNzU9';
+    }
+  } catch (e) {
+    document.getElementById('ytLink').href = 'https://www.youtube.com/@EMONPIRIPIYARGUILD';
+    document.getElementById('tgLink').href = 'https://t.me/+HdSN4_yYC2kxNzU9';
+  }
+})();
+const yt=document.getElementById('ytProof'),tg=document.getElementById('tgProof'),btn=document.getElementById('submitBtn'),statusEl=document.getElementById('status');
+function refresh(){btn.disabled=!(yt.files.length&&tg.files.length);document.getElementById('ytName').textContent=yt.files[0]?.name||'কোনো ছবি নির্বাচন করা হয়নি';document.getElementById('tgName').textContent=tg.files[0]?.name||'কোনো ছবি নির্বাচন করা হয়নি'}yt.addEventListener('change',refresh);tg.addEventListener('change',refresh);
+let tick=null;async function checkStatus(){try{const r=await fetch('/api/precheck/status',{credentials:'same-origin'});const d=await r.json();if(d.submitted){document.getElementById('timerArea').hidden=false;btn.hidden=true;yt.disabled=true;tg.disabled=true;document.getElementById('timer').textContent=d.remaining;if(d.unlocked){clearInterval(tick);document.getElementById('timer').textContent='✓';document.getElementById('continueBtn').hidden=false;statusEl.textContent='সময় শেষ হয়েছে। লগইন চালু হয়েছে।'}else statusEl.textContent='ছবি জমা হয়েছে। অনুগ্রহ করে অপেক্ষা করুন।'}}catch(e){}}
+btn.addEventListener('click',async()=>{if(!yt.files[0]||!tg.files[0])return;btn.disabled=true;statusEl.textContent='ছবি জমা হচ্ছে…';const f=new FormData();f.append('youtube_proof',yt.files[0]);f.append('telegram_proof',tg.files[0]);try{const r=await fetch('/api/precheck/submit',{method:'POST',body:f,credentials:'same-origin'});const d=await r.json();if(!d.ok)throw new Error(d.error||'জমা হয়নি');statusEl.textContent=d.message;await checkStatus();tick=setInterval(checkStatus,1000)}catch(e){statusEl.textContent=e.message;btn.disabled=false}});
+checkStatus().then(()=>{tick=setInterval(checkStatus,1000)});
+</script></body></html>
